@@ -37,7 +37,7 @@ options には以下のプロパティを指定できます。
 |-----------------------|----------------|
 | start:Boolean = false | auto start<br />Clock#start() を行います |
 | vsync:Boolean = false | requestAnimationFrame を使用します |
-| speed:Number = 0.0    | setInterval(, speed) を指定します |
+| wait:Number = 0.0     | setInterval(, wait) を指定します |
 | pulse:Number = 0.0    | timeStamp と deltaTime の値を pulse の値で整形します |
 | baseTime:Number = 0.0 | Clock#setBaseTime の値を指定します |
 
@@ -200,7 +200,7 @@ new Clock().nth(function(timeStamp, deltaTime, count) {
 Clock#resetCount は、tick 関数が返す count の値を 0 にリセットします。
 
 ```js
-var clock = new Clock([tick], { start: true, speed: 1000 });
+var clock = new Clock([tick], { start: true, wait: 1000 });
 
 function tick(timeStamp, deltaTime, count) {
     if (count > 3) {
@@ -220,4 +220,3 @@ Object {timeStamp: 7007, deltaTime: 1001, count: 1}
 Object {timeStamp: 8007, deltaTime: 1000, count: 2}
 Object {timeStamp: 9009, deltaTime: 1002, count: 3}
 ```
-
