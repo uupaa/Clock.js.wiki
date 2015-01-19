@@ -190,7 +190,7 @@ Clock.js はこれらの課題を解決する機能を提供します。
 - ペースメイクされた理想的な経過時間の供給
     - [options.pulse](./Clock#clock)
 - コールバック間隔を制御し目視によるテストを可能にする
-    - [options.speed](./Clock#clock)
+    - [options.wait](./Clock#clock)
 - requestAnimationFrame の使用
     - [options.vsync](./Clock#clock)
 - visibility change event への対応
