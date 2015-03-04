@@ -25,13 +25,13 @@ options には以下のプロパティを指定できます。
 | options               | description    |
 |-----------------------|----------------|
 | vsync:Boolean = false | requestAnimationFrame(tick) を使用します |
-| wait:Number = 16.666  | setInterval(tick, wait) を使用します |
+| wait:Number = 1000 / 60  | setInterval(tick, wait) を使用します |
 | pulse:Number = 0.0    | timeStamp と deltaTime の値を pulse の値で整形します |
 | start:Boolean = false | Clock#start() を行います |
 
 - vsync が false なら、クロックの供給源に setInterval(tick, wait) を使用します
 - vsync が true なら、クロックの供給源に requestAnimationFrame(tick) を使用します
-    - requestAnimationFrame が利用できない環境では setTimeout(, 16.666) で代用します
+    - requestAnimationFrame が利用できない環境では setTimeout(tick, 1000 / 60) で代用します
 - pulse を指定しない場合は、tick に渡される引数(timeStamp, deltaTime)が環境に依存した値になります
 - pulse を指定した場合は、timeStamp, deltaTime が pulse の数値で整形され正弦波のような正確な値になります
 
