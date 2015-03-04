@@ -2,7 +2,7 @@
 # API
 
 - [new Clock](#clock) - インスタンスを生成します
-    - [get Clock#active](#getactive) - クロックを供給中ならtrueを返します
+    - [get Clock#active](#clockprototypeactive) - クロックを供給中ならtrueになります
     - [Clock#start](#clockprototypestart) - クロックの供給を開始します
     - [Clock#stop](#clockprototypestop) - クロックの供給を停止します
 - register / unregister tick functions
@@ -59,9 +59,9 @@ Clock#stop():this は、クロックの供給を停止します。
 
 クロックの供給を停止すると、コールバック関数(tick)は呼ばれなくなります。
 
-## get active
+## Clock.prototype.active
 
-Clock#active:Boolean は、クロックが供給中なら true を返します。
+Clock#active:Boolean は、クロックを供給中なら true になります。
 
 ## Clock.prototype.on
 
