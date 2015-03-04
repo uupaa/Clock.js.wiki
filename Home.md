@@ -9,15 +9,12 @@ Clock.js は、タイムラインアニメーションに最適なクロック�
 +------+------+------+------+------+------+------+------+------+
 |      |      |      |      |      |      |      |      |      |
 +------+------+------+------+------+------+------+------+------+
+         ^    ^   ^
+         1    2   3
 
-         ^
-         スプライトA を表示する
-
-              ^
-              スプライトB を表示する
-
-                  ^
-                  スプライトA を移動させる
+(1) スプライトA を表示
+(2) スプライトB を表示
+(3) スプライトA を移動
 
 ```
 
@@ -146,7 +143,7 @@ setInterval(tick, speed);
 
 ### 課題3. visibility change event への対応
 
-タブが inactive (background) になった場合はクロックの供給をストップし、アニメーションを停止するのが望ましい場合もあるでしょう。
+タブが inactive (background) になった場合はクロックの供給をストップし、アニメーションや音楽を停止するのが望ましい場合もあるでしょう。
 
 visibility change event をハンドリングは以下のようにします。
 
@@ -164,12 +161,12 @@ function handlePageVisibility(event) {
 
 おそらくは [PageVisibilityEvent.js](https://github.com/uupaa/PageVisibilityEvent.js) のような polyfill を含むライブラリを利用する必要があるでしょう。
 
-### 課題4. 連携ミスによるフレーム遅延
+### 課題4. 複数のサブフレームワーク間の連携ミスによるフレーム遅延
 
 動的なアニメーションを生成するシステムは、恐らく幾つかのサブシステムから構成されているはずです。
 
 しかし、以下のようなバラバラのクロックで駆動する(連携がとれていない)サブシステムでは、
-恐らく2〜3フレームもの遅延が発生してしまっているはずです。
+常時2〜3フレームものフレーム遅延が発生してしまっている可能性があります。
 
 - ユーザの入力をモデルに反映させるサブシステムA
 - setIntetval で駆動し、モデルの情報変更をレンダリングに反映される準備を行うサブシステムB
@@ -184,8 +181,8 @@ Clock.js はこれらの課題を解決する機能を提供します。
 
 - 描画の再現テストに必要な、ある地点を基準とした相対時間の設定と取得
     - [options.baseTime](./Clock#clock)
-    - [Clock#setBaseTime](./Clock#clockprototypesetbasetime)
-    - [Clock#getBaseTime](./Clock#clockprototypegetbasetime)
+    - [set Clock#baseTime](./Clock#clockprototypesetbasetime)
+    - [get Clock#baseTime](./Clock#clockprototypegetbasetime)
     - [Clock#now](./Clock#clockprototypenow)
 - ペースメイクされた理想的な経過時間の供給
     - [options.pulse](./Clock#clock)
@@ -193,8 +190,7 @@ Clock.js はこれらの課題を解決する機能を提供します。
     - [options.wait](./Clock#clock)
 - requestAnimationFrame の使用
     - [options.vsync](./Clock#clock)
-- visibility change event への対応
-    - [options.suspend](./Clock#clock)
+
 
 
 
