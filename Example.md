@@ -2,16 +2,14 @@
 ## 例1
 
 ```js
-var clock = new Clock();
-clock.on(tick);
-clock.start();
+var clock = new Clock([tick], { start: true });
 
 function tick(timeStamp, deltaTime) {
     console.log({ timeStamp:timeStamp, deltaTime:deltaTime });
 }
 ```
 
-setInterval(tick, 16.666) を行います。  
+setInterval(tick, 1000 / 60) を行います。  
 コールバックの間隔はCPUと負荷に依存します。  
 アニメーション用途に使うことも可能ですがお勧めはしません。  
 この例では (243 - 71) / 10 = 17.2 ms 間隔で駆動しています。
@@ -34,9 +32,7 @@ Object { timeStamp: 243, deltaTime: 17 }
 ## 例2
 
 ```js
-var clock = new Clock({ wait: 100 });
-clock.on(tick);
-clock.start();
+var clock = new Clock([tick], { wait: 100, start: true });
 
 function tick(timeStamp, deltaTime) {
     console.log({ timeStamp:timeStamp, deltaTime:deltaTime });
@@ -66,16 +62,14 @@ Object { timeStamp: 1217, deltaTime: 101 }
 ## 例3
 
 ```js
-var clock = new Clock({ pulse: 100 });
-clock.on(tick);
-clock.start();
+var clock = new Clock([tick], { pulse: 100, start: true });
 
 function tick(timeStamp, deltaTime) {
     console.log({ timeStamp:timeStamp, deltaTime:deltaTime });
 }
 ```
 
-setInterval(tick, 16.666) を行います。  
+setInterval(tick, 1000 / 60) を行います。  
 コールバックの間隔はCPUと負荷に依存します。  
 ゆっくりと tick が呼ばれます。  
 tickに通知される timeStamp と deltaTime の値は  
@@ -102,9 +96,7 @@ Object { timeStamp: 1200, deltaTime: 100 }
 ## 例4
 
 ```js
-var clock = new Clock({ wait: 1000, pulse: 100 });
-clock.on(tick);
-clock.start();
+var clock = new Clock([tick], { start: true, wait: 1000, pulse: 100 });
 
 function tick(timeStamp, deltaTime) {
     console.log({ timeStamp:timeStamp, deltaTime:deltaTime });
@@ -137,9 +129,7 @@ Object { timeStamp: 1200, deltaTime: 100 }
 ## 例5
 
 ```js
-var clock = new Clock({ vsync: true });
-clock.on(tick);
-clock.start();
+var clock = new Clock([tick], { vsync: true, start: true });
 
 function tick(timeStamp, deltaTime) {
     console.log({ timeStamp:timeStamp, deltaTime:deltaTime });
@@ -165,4 +155,5 @@ Object { timeStamp: 392.8359998390078, deltaTime: 17.044999869540334 }
 Object { timeStamp: 409.7090000286698, deltaTime: 16.873000189661980 }
 Object { timeStamp: 425.7479999214411, deltaTime: 16.038999892771244 }
 ```
+
 
