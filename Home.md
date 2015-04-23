@@ -79,7 +79,8 @@ requestAnimationFrame は負荷に応じてコールバックタイミングが�
 timeStamp と deltaTime を 100ms 刻みの理想的な数値に整形しています。
 
 ```js
-var pulse = 100; // 100ms 毎にパルスを発生させる
+var init = false; // 初期化済みで true
+var pulse = 100;  // 100ms 毎にパルスを発生させる
 var lastTimeStamp = -1;
 
 function tick() {
@@ -88,14 +89,15 @@ function tick() {
     var timeStamp = 0; // 現在時刻(相対時間)
     var deltaTime = 0; // 前回の呼び出しからの経過時間
 
-    if (lastTimeStamp < 0) {
+    if (!init) {
+        init      = true;
         timeStamp = 0;
         deltaTime = pulse;
     } else {
-        timeStamp = pulse + lastTimeStamp;
+        timeStamp = pulse + lastTimeStamp; // 正確に 100ms づつ増えるようにする
         deltaTime = pulse;
     }
-    lastTimeStamp = timeStamp;
+    lastTimeStamp = timeStamp; // 更新
 
     render(timeStamp, deltaTime);
 }
@@ -103,9 +105,10 @@ requestAnimationFrame(tick);
 ```
 
 また、60fpsで再描画される画面を目視で確認することは中々できません。
-ゆっくりとアニメーションさせつつ描画を確認できるようにするには以下のようなコードも必要でしょう。
+ゆっくりとアニメーションさせつつ描画を確認できるようにするには、requestAnimationFrame の代わりに setInterval を使い、ゆっくりと動作するデバッグ用のモードも必要でしょう。
 
 ```js
+var init = false; // 初期化済みで true
 var speed = 1000; // コールバックの速度
 var pulse = 100;  // 100ms 毎にパルスを発生させる
 var lastTimeStamp = -1;
@@ -114,17 +117,19 @@ function tick() {
     var timeStamp = 0; // 現在時刻(相対時間)
     var deltaTime = 0; // 前回の呼び出しからの経過時間
 
-    if (lastTimeStamp < 0) {
+    if (!init) {
+        init      = true;
         timeStamp = 0;
         deltaTime = pulse;
     } else {
-        timeStamp = pulse + lastTimeStamp;
+        timeStamp = pulse + lastTimeStamp; // 正確に 100ms づつ増えるようにする
         deltaTime = pulse;
     }
     lastTimeStamp = timeStamp;
 
     render(timeStamp, deltaTime);
 }
+// requestAnimationFrame(tick);
 setInterval(tick, speed);
 ```
 
@@ -150,11 +155,11 @@ function handlePageVisibility(event) {
 ゲームエンジンのようなアニメーションを多用するプログラムは、役割ごとに分割された複数のサブシステムで構成されています。  
 
 - サブシステムA
-    - setInterval(, 1000/60) で駆動しユーザの入力を読み取る
+    - **setInterval**(, 1000/60) で駆動しユーザの入力を読み取る
 - サブシステムB
-    - setTimeout(, 1000/60) で駆動しモデルの情報の変更を元にレンダリングのための準備を行う
+    - **setTimeout**(, 1000/60) で駆動しモデルの情報の変更を元にレンダリングのための準備を行う
 - サブシステムC
-    - requestAnimationFrame で画面の再描画を行う
+    - **requestAnimationFrame** で画面の再描画を行う
 
 上記のように、それぞれが勝手なタイミングで動作しているとしたら、一体どうなるのでしょう?
 
