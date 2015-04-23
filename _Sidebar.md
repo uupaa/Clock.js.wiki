@@ -1,3 +1,3 @@
 - [Home](./Home)
-    - [Clock API](./Clock)
+    - [API](./Clock)
     - [Example](./Example)
