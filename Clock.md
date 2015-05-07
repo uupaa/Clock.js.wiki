@@ -10,6 +10,8 @@
     - [Clock#off](#clockprototypeoff) - 定期的に呼び出すコールバック関数の登録を抹消します
     - [Clock#has](#clockprototypehas) - コールバック関数が登録済みならtrueを返します
     - [Clock#clear](#clockprototypeclear) - 登録済みのコールバック関数を全て抹消します
+- utility
+    - [Clock#now](#clocknow) - インスタンス生成時刻を基準とした現在時刻を返します
 
 ## Clock
 
@@ -86,7 +88,16 @@ Clock#has(tick:Function):Boolean は tick が登録済みなら true を返し�
 
 ## Clock.prototype.clear
 
-Clock#clear():this は、[Clock#on](#clockprototypeon) で登録済みのコールバック関数を全て抹消します。
+Clock#clear():this は [Clock#on](#clockprototypeon) で登録済みのコールバック関数を全て抹消します。
 
+## Clock.prototype.now
 
+Clock#now():Number は インスタンスが生成された時刻( new Clock() を行った時刻) を基準点(ゼロ)とした現在時刻を返します。
+
+```js
+var clock = new Clock();
+
+clock.now(); // 1234
+
+```
 
