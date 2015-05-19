@@ -113,4 +113,48 @@ Object { timeStamp: 133.28400001046248,  deltaTime: 16.743999993195757 }
 Object { timeStamp: 149.7240000171587,   deltaTime: 16.44000000669621  }
 ```
 
+## 例5
 
+```js
+var clock = new Clock([tick], { vsync: false, start: true, wait: 100, pulse: 20, offset: 0, spike: spike });
+
+function tick(timeStamp, deltaTime) {
+    console.log({ timeStamp:timeStamp, deltaTime:deltaTime });
+}
+function spike(timeStamp, pulse, counter) {
+    return (counter % 10 === 0) ? pulse * 2 : pulse;
+}
+```
+
+setInterval(tick, 1000 / 60) を行います。  
+コールバックの間隔はCPUと負荷に依存します。  
+ゆっくりと tick が呼ばれます。  
+tickに通知される timeStamp と deltaTime の値は  
+ペースメイクされた理想的なクロックが供給されます。  
+レンダリングのデバッグ用途に使用できます。  
+spike 関数は10回に1回不整脈を発生させ、pulse を 2倍にします。
+
+```
+Object {timeStamp: 101, deltaTime: 40}  // spike()
+Object {timeStamp: 121, deltaTime: 20}
+Object {timeStamp: 141, deltaTime: 20}
+Object {timeStamp: 161, deltaTime: 20}
+Object {timeStamp: 181, deltaTime: 20}
+Object {timeStamp: 201, deltaTime: 20}
+Object {timeStamp: 221, deltaTime: 20}
+Object {timeStamp: 241, deltaTime: 20}
+Object {timeStamp: 261, deltaTime: 20}
+Object {timeStamp: 281, deltaTime: 20}
+Object {timeStamp: 321, deltaTime: 40}  // spike()
+Object {timeStamp: 341, deltaTime: 20}
+Object {timeStamp: 361, deltaTime: 20}
+Object {timeStamp: 381, deltaTime: 20}
+Object {timeStamp: 401, deltaTime: 20}
+Object {timeStamp: 421, deltaTime: 20}
+Object {timeStamp: 441, deltaTime: 20}
+Object {timeStamp: 461, deltaTime: 20}
+Object {timeStamp: 481, deltaTime: 20}
+Object {timeStamp: 501, deltaTime: 20}
+Object {timeStamp: 541, deltaTime: 40}  // spike()
+Object {timeStamp: 561, deltaTime: 20}
+```
