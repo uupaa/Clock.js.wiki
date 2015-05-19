@@ -29,6 +29,7 @@ options には以下のプロパティを指定できます。
 | vsync:Boolean = false | requestAnimationFrame(tick) を使用します |
 | wait:Number = 1000 / 60  | setInterval(tick, wait) を使用します |
 | pulse:Number = 0.0    | timeStamp と deltaTime の値を pulse の値で整形します |
+| spike:Function = null | 不整脈を起こす関数を指定します |
 | start:Boolean = false | Clock#start() を行います |
 
 - vsync が false なら、クロックの供給源に setInterval(tick, wait) を使用します
@@ -36,6 +37,14 @@ options には以下のプロパティを指定できます。
     - requestAnimationFrame が利用できない環境では setTimeout(tick, 1000 / 60) で代用します
 - pulse を指定しない場合は、tick に渡される引数(timeStamp, deltaTime)が環境に依存した値になります
 - pulse を指定した場合は、timeStamp, deltaTime が pulse の数値で整形され正弦波のような正確な値になります
+- spike には不整脈を起こす関数を指定します
+    - pulse は整ったクロックを供給する機能で、spike はその反対の不整脈を生成する機能です
+    - spike は pulse に 0 以外の値を指定した場合にのみ有効になります
+    - spike は `spike(timeStamp:Number, pulse:Number, counter:Integer):Number` の形でコールバックします
+        - timeStamp には現在のタイムスタンプが格納されています
+        - pulse には options.pulse の値が格納されています
+        - counter はゼロから始まるカウンター値です。Clock.js の内部関数(_enterFrame)が setInterval や requestAnimationFrame からコールバックされる度に +1 します
+        - spike 関数は pulse の値を返す必要があります。Clock.js は spike の戻り値を元に timeStamp と deltaTime を調整します
 
 
 ```js
