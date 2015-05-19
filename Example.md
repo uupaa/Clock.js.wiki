@@ -1,5 +1,5 @@
 
-## 例1
+## Example 1 - basic usage
 
 ```js
 var clock = new Clock([tick], { start: true });
@@ -27,7 +27,7 @@ Object { timeStamp: 156, deltaTime: 17 }
 Object { timeStamp: 242, deltaTime: 17 }
 ```
 
-## 例2
+## Example 2 - debugging
 
 ```js
 var clock = new Clock([tick], { wait: 100, start: true });
@@ -55,7 +55,7 @@ Object { timeStamp:  913, deltaTime: 102 }
 Object { timeStamp: 1015, deltaTime: 102 }
 ```
 
-## 例3
+## Example 3 - use pulse
 
 ```js
 var clock = new Clock([tick], { wait: 100, pulse: 100, start: true });
@@ -85,7 +85,7 @@ Object { timeStamp:  901, deltaTime: 100 }
 Object { timeStamp: 1001, deltaTime: 100 }
 ```
 
-## 例4
+## Example 4 - use requestAnimationFrame
 
 ```js
 var clock = new Clock([tick], { vsync: true, start: true });
@@ -113,7 +113,7 @@ Object { timeStamp: 133.28400001046248,  deltaTime: 16.743999993195757 }
 Object { timeStamp: 149.7240000171587,   deltaTime: 16.44000000669621  }
 ```
 
-## 例5
+## Example 5 - use spike
 
 ```js
 var clock = new Clock([tick], { vsync: false, start: true, wait: 100, pulse: 20, offset: 0, spike: spike });
