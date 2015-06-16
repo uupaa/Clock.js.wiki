@@ -1,5 +1,9 @@
-
 # API
+
+Clock オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.Clock.xxx` と記述してください。
+
+
 
 - [new Clock](#clock) - インスタンスを生成します
     - [get Clock#active](#clockprototypeactive) - クロックを供給中ならtrueになります
@@ -109,4 +113,3 @@ var clock = new Clock();
 clock.now(); // 1234
 
 ```
-
