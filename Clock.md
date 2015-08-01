@@ -1,4 +1,11 @@
-# API
+## Namespace
+
+Clock オブジェクトは、WebModule 名前空間以下に配置(`GLOBAL.WebModule.Clock`)されています。  
+[GLOBAL 名前空間](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom)に直接配置(`GLOBAL.Clock`)するには、Clock.js を読み込む前に [`WebModule.publish = true;`](https://github.com/uupaa/WebModule/wiki/WebModule.js) を実行してください。
+
+
+
+## API
 
 Clock オブジェクトは WebModule 名前空間に配置されています。  
 利用時は `window.WebModule.Clock.xxx` と記述してください。
