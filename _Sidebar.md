@@ -1,4 +1,4 @@
-[Home](./Home)
+[Spec](./Home)
 
-- [API](./Clock)
+- [API Spec](./Clock)
 - [Example](./Example)
