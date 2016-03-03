@@ -67,7 +67,7 @@ function tick(timeStamp, deltaTime) {
 }
 ```
 
-こちらの[使用例](./Example)も参照してください。
+こちらの[使用例](./Examples)も参照してください。
 
 
 ## Clock.prototype.start
